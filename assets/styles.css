@@ -78,12 +78,6 @@ a:hover {
   color: var(--secondary);
 }
 
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.25rem;
-  }
-}
-
 /* BUTTONS */
 button {
   font-family: "Montserrat", sans-serif;
@@ -305,18 +299,6 @@ main {
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.25rem;
-  }
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-  .hero-section {
-    padding: calc(var(--header-height) + 1rem) 1.25rem 2.5rem;
-  }
-}
-
 /* SECTIONS */
 section {
   padding: 4.5rem 1.5rem;
@@ -358,13 +340,11 @@ section {
 .grid-2 {
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
-@media (min-width: 769px) {
-  .grid-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* CARDS */
@@ -569,10 +549,8 @@ section {
   flex-direction: column;
   max-height: 90vh;
 }
-@media (min-width: 768px) {
-  .course-modal-dialog {
-    flex-direction: row;
-  }
+.course-modal-dialog {
+  flex-direction: row;
 }
 .course-modal.active .course-modal-dialog {
   transform: translateY(0);
@@ -603,11 +581,9 @@ section {
   height: 200px;
   position: relative;
 }
-@media (min-width: 768px) {
-  .course-modal-media {
-    width: 40%;
-    height: auto;
-  }
+.course-modal-media {
+  width: 40%;
+  height: auto;
 }
 .course-modal-media img {
   width: 100%;
@@ -637,29 +613,6 @@ section {
   margin-top: 2rem;
 }
 
-@media (max-width: 860px) {
-  .course-modal-dialog {
-    grid-template-columns: 1fr;
-  }
-  .course-modal-media {
-    height: 240px;
-  }
-}
-@media (max-width: 640px) {
-  .course-card {
-    border-radius: 0.85rem;
-  }
-  .course-thumb {
-    height: 180px;
-  }
-  .course-body {
-    padding: 1rem 1.25rem 1.25rem;
-  }
-  .course-modal-dialog {
-    width: calc(100% - 2rem);
-  }
-}
-
 /* ABOUT PAGE */
 .about-grid {
   display: grid;
@@ -667,12 +620,7 @@ section {
   gap: 3rem;
   align-items: center;
 }
-@media (max-width: 768px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
+
 .about-media {
   position: relative;
   display: flex;
@@ -833,12 +781,6 @@ section {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-@media (max-width: 640px) {
-  .gallery-item img {
-    height: 180px;
-  }
-}
-
 /* FOOTER */
 footer {
   background-color: var(--neutral-dark);
@@ -855,11 +797,7 @@ footer {
   gap: 2.5rem;
   margin-bottom: 3rem;
 }
-@media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
+
 .footer-section h3 {
   color: white;
   font-size: 1.125rem;
@@ -990,10 +928,8 @@ footer {
   justify-content: center;
   gap: 1rem;
 }
-@media (min-width: 640px) {
-  .cta-buttons {
-    flex-direction: row;
-  }
+.cta-buttons {
+  flex-direction: row;
 }
 
 /* ANIMATIONS */
@@ -1096,11 +1032,6 @@ footer {
   gap: 1.5rem;
   margin-top: 2rem;
 }
-@media (max-width: 768px) {
-  .activities-gallery {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* FORMS */
 .form-group {
@@ -1139,11 +1070,7 @@ footer {
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
-@media (max-width: 768px) {
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
+
 .contact-form,
 .enrollment-form {
   background: white;
