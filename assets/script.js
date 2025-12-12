@@ -187,16 +187,16 @@ function initializeLightbox() {
 }
 
 function initializeContactForm() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   $(document).on('submit', '#contact-form', function(e) {
     e.preventDefault();
     const $form = $(this);
     let valid = true;
 
-    const name = $('#contact-name').val() ? $('#contact-name').val().trim() : '';
-    const email = $('#contact-email').val() ? $('#contact-email').val().trim() : '';
-    const message = $('#contact-message').val() ? $('#contact-message').val().trim() : '';
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const name = ($('#contact-name').val() || '').trim();
+    const email = ($('#contact-email').val() || '').trim();
+    const message = ($('#contact-message').val() || '').trim();
 
     if (!name) {
       alert('Vui lòng nhập họ tên.');
@@ -223,13 +223,11 @@ function initializeContactForm() {
     const $form = $(this);
     let valid = true;
 
-    const fullname = $('#fullname').val() ? $('#fullname').val().trim() : '';
-    const email = $('#email-enroll').val() ? $('#email-enroll').val().trim() : '';
-    const phone = $('#phone-enroll').val() ? $('#phone-enroll').val().trim() : '';
+    const fullname = ($('#fullname').val() || '').trim();
+    const email = ($('#email-enroll').val() || '').trim();
+    const phone = ($('#phone-enroll').val() || '').trim();
     const course = $('#course-select').val();
     const terms = $('input[name="terms"]').is(':checked');
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!fullname) {
       alert('Vui lòng nhập họ tên.');
