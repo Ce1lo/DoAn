@@ -8,6 +8,7 @@ $(document).ready(function() {
 function initializeSlideshow() {
   const $slideshowContainer = $('#slideshow-container');
   
+  // Early return: Không xử lý nếu không tìm thấy container
   if ($slideshowContainer.length === 0) {
     return;
   }
@@ -19,7 +20,8 @@ function initializeSlideshow() {
   }
 
   let currentSlideIndex = 0;
-  const slideIntervalTime = 5000;
+  const slideIntervalTime = 5000; // 5 giây
+
 
   function displaySlide(index) {
     $slides.each(function(i) {
@@ -32,15 +34,17 @@ function initializeSlideshow() {
     currentSlideIndex = index;
   }
 
-  function moveToNextSlide() {
+function moveToNextSlide() {
     const nextIndex = (currentSlideIndex + 1) % $slides.length;
     displaySlide(nextIndex);
   }
 
+  // Tự động chuyển slide - setInterval chạy liên tục
   setInterval(moveToNextSlide, slideIntervalTime);
 }
 
 function initializeCourseModal() {
+  // Chỉ tạo modal một lần duy nhất (nếu chưa tồn tại)
   if ($('#course-modal').length === 0) {
     const modalTemplate = `
       <div id="course-modal" class="course-modal" aria-hidden="true">
@@ -77,6 +81,7 @@ function initializeCourseModal() {
     $('body').append(modalTemplate);
   }
 
+  // Cache DOM elements - tránh query lại nhiều lần
   const $modal = $('#course-modal');
   const $image = $('#course-modal-image');
   const $title = $('#course-modal-title');
@@ -97,10 +102,11 @@ function initializeCourseModal() {
     }
 
     $modal.addClass('active');
-    $('body').addClass('modal-open');
+    $('body').addClass('modal-open'); // Ngăn scroll khi modal mở
     $modal.attr('aria-hidden', 'false');
   };
 
+  // Đóng modal và reset trạng thái
   window.closeCourseModal = function() {
     $modal.removeClass('active');
     $('body').removeClass('modal-open');
@@ -109,12 +115,14 @@ function initializeCourseModal() {
 
   $(document).off('click', '.course-card');
   $(document).on('click', '.course-card', function(e) {
+    // Không mở modal nếu click vào link/button bên trong card
     if ($(e.target).closest('a, button').length) {
       return;
     }
 
     const $card = $(this);
     
+    // Lấy dữ liệu từ data-* attributes trên HTML
     const courseData = {
       title: $card.data('title'),
       description: $card.data('description'),
@@ -126,10 +134,12 @@ function initializeCourseModal() {
     window.openCourseModal(courseData);
   });
 
+  // Đóng modal khi click nút close hoặc backdrop
   $(document).on('click', '.course-modal-close, .course-modal-backdrop', function() {
     window.closeCourseModal();
   });
   
+  // Đóng modal khi nhấn phím Escape
   $(document).on('keyup', function(e) {
     if (e.key === 'Escape') {
       window.closeCourseModal();
@@ -156,8 +166,10 @@ function initializeLightbox() {
   const $image = $('#lightbox-image');
   const $close = $overlay.find('.lightbox-close');
 
+  // Mở lightbox khi click vào ảnh có class .lightbox-trigger
   $(document).on('click', '.lightbox-trigger', function(e) {
     e.preventDefault();
+    // Ưu tiên lấy ảnh full từ data-full, nếu không có thì dùng src
     const fullSrc = $(this).data('full') || $(this).attr('src');
     if (!fullSrc) return;
 
@@ -174,11 +186,14 @@ function initializeLightbox() {
   }
 
   $close.on('click', closeLightbox);
+  
+  // Đóng khi click vào vùng tối (bên ngoài ảnh)
   $overlay.on('click', function(e) {
     if ($(e.target).is('#lightbox-overlay')) {
       closeLightbox();
     }
   });
+  
   $(document).on('keyup', function(e) {
     if (e.key === 'Escape' && $overlay.hasClass('active')) {
       closeLightbox();
@@ -189,15 +204,18 @@ function initializeLightbox() {
 function initializeContactForm() {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+  // Form liên hệ
   $(document).on('submit', '#contact-form', function(e) {
-    e.preventDefault();
+    e.preventDefault(); // Ngăn form submit mặc định (reload trang)
     const $form = $(this);
     let valid = true;
 
+    // Lấy và trim giá trị, dùng || '' để tránh null/undefined
     const name = ($('#contact-name').val() || '').trim();
     const email = ($('#contact-email').val() || '').trim();
     const message = ($('#contact-message').val() || '').trim();
 
+    // Validate theo thứ tự ưu tiên (else if để dừng ở lỗi đầu tiên)
     if (!name) {
       alert('Vui lòng nhập họ tên.');
       valid = false;
@@ -214,10 +232,11 @@ function initializeContactForm() {
 
     if (valid) {
       alert('Cảm ơn! Tin nhắn của bạn đã được gửi. Chúng tôi sẽ liên hệ lại sớm.');
-      $form[0].reset();
+      $form[0].reset(); // Reset form về trạng thái ban đầu
     }
   });
 
+  // Form đăng ký khóa học
   $(document).on('submit', '#enrollment-form', function(e) {
     e.preventDefault();
     const $form = $(this);
@@ -227,7 +246,7 @@ function initializeContactForm() {
     const email = ($('#email-enroll').val() || '').trim();
     const phone = ($('#phone-enroll').val() || '').trim();
     const course = $('#course-select').val();
-    const terms = $('input[name="terms"]').is(':checked');
+    const terms = $('input[name="terms"]').is(':checked'); // Kiểm tra checkbox
 
     if (!fullname) {
       alert('Vui lòng nhập họ tên.');
